@@ -6,16 +6,16 @@
 <title>信男國際貿易有限公司 經營看板</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#12307a">
+<meta name="theme-color" content="#85ced1">
 <style>
-:root{--navy:#12307a;--bg:#f2f4f9;--card:#fff;--ink:#1b2236;--mute:#667089;--g:#1f9d55;--y:#e8a900;--r:#d93636;}
+:root{--navy:#85ced1;--ink2:#0f3d40;--deep:#1d7a7f;--bg:#f2f4f9;--card:#fff;--ink:#1b2236;--mute:#667089;--g:#1f9d55;--y:#e8a900;--r:#d93636;}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:17px;padding-bottom:84px}
-header{background:var(--navy);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header{background:var(--navy);color:var(--ink2);padding:14px 16px 10px;position:sticky;top:0;z-index:5}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 h1{font-size:19px;margin:0;line-height:1.3}
 .sub{font-size:13px;opacity:.8;margin-top:2px}
-#qrBtn{background:#fff;color:var(--navy);border:0;border-radius:8px;font-weight:700;font-size:15px;padding:8px 14px}
+#qrBtn{background:#fff;color:var(--deep);border:0;border-radius:8px;font-weight:700;font-size:15px;padding:8px 14px}
 #modebar{margin-top:8px;background:rgba(255,255,255,.14);border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.4}
 main{padding:14px 16px;max-width:560px;margin:0 auto}
 #summary{font-size:20px;font-weight:700;margin:2px 0 12px}
@@ -33,25 +33,25 @@ svg.spark{width:100%;height:84px;margin-top:8px;display:block}
 .leg{font-size:12px;color:var(--mute)}
 label{display:block;font-weight:700;margin:14px 0 6px}
 select,input{width:100%;font-size:18px;padding:12px;border:1px solid #c6ccdc;border-radius:10px;background:#fff}
-#sendBtn{width:100%;margin-top:18px;padding:14px;font-size:19px;font-weight:700;border:0;border-radius:12px;background:var(--navy);color:#fff}
+#sendBtn{width:100%;margin-top:18px;padding:14px;font-size:19px;font-weight:700;border:0;border-radius:12px;background:var(--navy);color:var(--ink2)}
 #sendBtn:disabled{opacity:.5}
 .note{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.5}
 #msg{margin-top:10px;font-weight:700}
 .err{color:var(--r)}.ok{color:var(--g)}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid #d5d9e6;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;border:0;background:none;padding:14px 0;font-size:17px;font-weight:700;color:var(--mute)}
-nav button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
+nav button.on{color:var(--deep);box-shadow:inset 0 3px 0 var(--navy)}
 #qrBox{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 #qrBox.show{display:flex}
 .panel{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:380px;text-align:center}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{flex:1;padding:10px;border:1px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font-size:15px;font-weight:700}
-.tabs button.on{background:var(--navy);color:#fff}
+.tabs button{flex:1;padding:10px;border:1px solid var(--deep);border-radius:8px;background:#fff;color:var(--deep);font-size:15px;font-weight:700}
+.tabs button.on{background:var(--navy);color:var(--ink2)}
 #qrImg{width:220px;height:220px;margin:6px auto;display:flex;align-items:center;justify-content:center}
 #qrImg svg{width:100%;height:100%}
 #qrUrl{font-size:12px;word-break:break-all;color:var(--mute);margin:8px 0}
 #qrHint{font-size:15px;font-weight:700;line-height:1.5}
-#closeQr{margin-top:12px;padding:10px 24px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:16px}
+#closeQr{margin-top:12px;padding:10px 24px;border:0;border-radius:8px;background:var(--navy);color:var(--ink2);font-size:16px}
 #upd{position:fixed;left:16px;right:16px;top:70px;background:#fff3c4;border:2px solid var(--y);border-radius:10px;padding:12px;font-weight:700;text-align:center;display:none;z-index:30}
 </style>
 </head>
@@ -60,7 +60,7 @@ nav button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
 /* ===== 設定區 ===== */
 const COMPANY = "信男國際貿易有限公司";
 const BOARD = "shinn-nan-world-trade-co-ltd-q4x9";   // 看板代號
-const APP_VERSION = "1";
+const APP_VERSION = "2";
 // 數字單位：金額一律以「萬」為單位。target＝月目標，red＝紅燈線
 const METRICS = [
   {id:"m1", name:"海外業績", unit:"萬 NT$", target:12500, red:12500, higherBetter:true},   // 年目標 NT$15 億，月目標 1.25 億
@@ -179,8 +179,8 @@ function spark(m, vals){
   return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+
     '<line x1="0" x2="'+W+'" y1="'+y(m.target)+'" y2="'+y(m.target)+'" stroke="#1f9d55" stroke-width="1.5" stroke-dasharray="5 3"/>'+
     '<line x1="0" x2="'+W+'" y1="'+y(m.red)+'" y2="'+y(m.red)+'" stroke="#d93636" stroke-width="1.5" stroke-dasharray="2 3"/>'+
-    '<polyline fill="none" stroke="#12307a" stroke-width="2.5" points="'+pts+'"/>'+
-    '<circle cx="'+x(vals.length-1)+'" cy="'+y(vals[vals.length-1])+'" r="4" fill="#12307a"/></svg>'+
+    '<polyline fill="none" stroke="#1d7a7f" stroke-width="2.5" points="'+pts+'"/>'+
+    '<circle cx="'+x(vals.length-1)+'" cy="'+y(vals[vals.length-1])+'" r="4" fill="#1d7a7f"/></svg>'+
     '<div class="leg">近 14 天　<span style="color:#1f9d55">- - 目標</span>　<span style="color:#d93636">··· 紅燈線</span></div>';
 }
 function dayValue(mi, off){
@@ -272,8 +272,8 @@ $("qTabInput").onclick = () => { qrWhich="input"; drawQr(); };
 function touchIcon(){
   try {
     const c = document.createElement("canvas"); c.width = c.height = 180;
-    const g = c.getContext("2d"); g.fillStyle="#12307a"; g.fillRect(0,0,180,180);
-    g.fillStyle="#fff"; g.font="bold 110px sans-serif"; g.textAlign="center"; g.textBaseline="middle";
+    const g = c.getContext("2d"); g.fillStyle="#85ced1"; g.fillRect(0,0,180,180);
+    g.fillStyle="#0f3d40"; g.font="bold 110px sans-serif"; g.textAlign="center"; g.textBaseline="middle";
     g.fillText(COMPANY.charAt(0), 90, 98);
     const l = document.createElement("link"); l.rel="apple-touch-icon"; l.href=c.toDataURL("image/png"); document.head.appendChild(l);
   } catch(e){}
