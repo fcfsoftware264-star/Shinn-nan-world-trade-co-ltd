@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>信男國際貿易有限公司 經營看板</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12307a">
+<style>
+:root{--navy:#12307a;--bg:#f2f4f9;--card:#fff;--ink:#1b2236;--mute:#667089;--g:#1f9d55;--y:#e8a900;--r:#d93636;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:17px;padding-bottom:84px}
+header{background:var(--navy);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:19px;margin:0;line-height:1.3}
+.sub{font-size:13px;opacity:.8;margin-top:2px}
+#qrBtn{background:#fff;color:var(--navy);border:0;border-radius:8px;font-weight:700;font-size:15px;padding:8px 14px}
+#modebar{margin-top:8px;background:rgba(255,255,255,.14);border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.4}
+main{padding:14px 16px;max-width:560px;margin:0 auto}
+#summary{font-size:20px;font-weight:700;margin:2px 0 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:10px solid var(--mute)}
+.card.green{border-color:var(--g)}.card.yellow{border-color:var(--y)}.card.red{border-color:var(--r)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.name{font-size:18px;font-weight:700}
+.light{display:inline-block;width:30px;height:30px;border-radius:50%;background:var(--mute);vertical-align:middle}
+.green .light{background:var(--g)}.yellow .light{background:var(--y)}.red .light{background:var(--r)}
+.lbl{font-size:15px;font-weight:700;margin-left:6px;vertical-align:middle}
+.big{font-size:36px;font-weight:800;margin:6px 0 2px}
+.big small{font-size:16px;font-weight:600;color:var(--mute);margin-left:4px}
+.meta{font-size:14px;color:var(--mute);line-height:1.6}
+svg.spark{width:100%;height:84px;margin-top:8px;display:block}
+.leg{font-size:12px;color:var(--mute)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+select,input{width:100%;font-size:18px;padding:12px;border:1px solid #c6ccdc;border-radius:10px;background:#fff}
+#sendBtn{width:100%;margin-top:18px;padding:14px;font-size:19px;font-weight:700;border:0;border-radius:12px;background:var(--navy);color:#fff}
+#sendBtn:disabled{opacity:.5}
+.note{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.5}
+#msg{margin-top:10px;font-weight:700}
+.err{color:var(--r)}.ok{color:var(--g)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid #d5d9e6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:14px 0;font-size:17px;font-weight:700;color:var(--mute)}
+nav button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
+#qrBox{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#qrBox.show{display:flex}
+.panel{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:380px;text-align:center}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);font-size:15px;font-weight:700}
+.tabs button.on{background:var(--navy);color:#fff}
+#qrImg{width:220px;height:220px;margin:6px auto;display:flex;align-items:center;justify-content:center}
+#qrImg svg{width:100%;height:100%}
+#qrUrl{font-size:12px;word-break:break-all;color:var(--mute);margin:8px 0}
+#qrHint{font-size:15px;font-weight:700;line-height:1.5}
+#closeQr{margin-top:12px;padding:10px 24px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:16px}
+#upd{position:fixed;left:16px;right:16px;top:70px;background:#fff3c4;border:2px solid var(--y);border-radius:10px;padding:12px;font-weight:700;text-align:center;display:none;z-index:30}
+</style>
+</head>
+<body>
+<script>
+/* ===== 設定區 ===== */
+const COMPANY = "信男國際貿易有限公司";
+const BOARD = "shinn-nan-world-trade-co-ltd-q4x9";   // 看板代號
+const APP_VERSION = "1";
+// 數字單位：金額一律以「萬」為單位。target＝月目標，red＝紅燈線
+const METRICS = [
+  {id:"m1", name:"海外業績", unit:"萬 NT$", target:12500, red:12500, higherBetter:true},   // 年目標 NT$15 億，月目標 1.25 億
+  {id:"m2", name:"KULA 業績", unit:"萬 US$", target:12.5, red:12.5, higherBetter:true},   // 年目標 US$100 萬，月目標 US$12.5 萬
+  {id:"m3", name:"國內業績", unit:"萬 NT$", target:450, red:450, higherBetter:true}        // 年目標 NT$5200 萬，月目標 450 萬
+];
+/* ================== */
+</script>
+<header>
+  <div class="top">
+    <div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+    <button id="qrBtn">QR</button>
+  </div>
+  <div id="modebar">載入中…</div>
+</header>
+<div id="upd">有新版，3 秒後自動更新</div>
+<main>
+  <section id="viewBoard"><div id="summary"></div><div id="cards"></div></section>
+  <section id="viewInput" style="display:none">
+    <label for="selM">要回報哪個數字</label><select id="selM"></select>
+    <label for="inVal" id="valLbl">今天的數值</label><input id="inVal" type="number" inputmode="decimal" step="any" placeholder="例如 12000">
+    <label for="inName">你的名字</label><input id="inName" type="text" placeholder="例如 小明">
+    <button id="sendBtn">送出</button>
+    <div class="note" id="saveNote"></div>
+    <div id="msg"></div>
+  </section>
+</main>
+<nav><button id="tabBoard" class="on">看板</button><button id="tabInput">回報數字</button></nav>
+<div id="qrBox"><div class="panel">
+  <div class="tabs"><button id="qTabBoard" class="on">看板本身</button><button id="qTabInput">回報數字</button></div>
+  <div id="qrImg"></div><div id="qrUrl"></div><div id="qrHint"></div>
+  <button id="closeQr">關閉</button>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const proto = location.protocol;
+const isLocalFile = proto === "file:" || proto === "data:";
+let MODE = "local";          // local | web | cloud
+let CFG = null, cfgText0 = "";
+let readings = [], loadError = "";
+let memStore = [];
+let view = new URLSearchParams(location.search).get("view") === "input" ? "input" : "board";
+
+/* ---- 日期工具 ---- */
+const pad = n => String(n).padStart(2,"0");
+const dstr = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const dayOffset = n => { const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+n); return d; };
+const epochDays = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/86400000);
+const fmt = v => (Math.round(v*10)/10).toLocaleString("en-US",{maximumFractionDigits:1});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---- 範例數字 ---- */
+function sample(mi, date){
+  const m = METRICS[mi], span = m.target - m.red;
+  const k = 0.35 + 0.45*Math.sin(epochDays(date)*1.7 + mi*2.1);
+  const v = m.higherBetter ? m.target - span*k : m.target + span*k;
+  return Math.round(v*10)/10;
+}
+function light(m, v){
+  if (m.higherBetter) return v >= m.target ? "green" : (v < m.red ? "red" : "yellow");
+  return v <= m.target ? "green" : (v > m.red ? "red" : "yellow");
+}
+const LBL = {green:"達標", yellow:"注意", red:"紅燈"};
+
+/* ---- 儲存 ---- */
+const LS_KEY = "board:" + BOARD;
+function lsRead(){
+  try { const t = localStorage.getItem(LS_KEY); return t ? JSON.parse(t) : []; }
+  catch(e){ return memStore; }
+}
+function lsAdd(r){
+  try {
+    const a = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); a.push(r);
+    localStorage.setItem(LS_KEY, JSON.stringify(a));
+  } catch(e){ memStore.push(r); }
+}
+const sbHeaders = () => ({apikey: CFG.supabaseKey, "Content-Type":"application/json"});
+async function loadReadings(){
+  if (MODE !== "cloud"){ readings = lsRead(); loadError = ""; return; }
+  try {
+    const url = CFG.supabaseUrl.replace(/\/$/,"") + "/rest/v1/readings?select=metric,value,reporter,day,created_at&board=eq." +
+      encodeURIComponent(BOARD) + "&day=gte." + dstr(dayOffset(-13)) + "&order=created_at";
+    const res = await fetch(url, {headers: sbHeaders()});
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    readings = await res.json(); loadError = "";
+  } catch(e){ loadError = "讀取失敗（" + e.message + "）"; }
+}
+async function saveReading(r){
+  if (MODE !== "cloud"){ lsAdd(Object.assign({created_at:new Date().toISOString()}, r)); return; }
+  const res = await fetch(CFG.supabaseUrl.replace(/\/$/,"") + "/rest/v1/readings",
+    {method:"POST", headers:Object.assign({Prefer:"return=minimal"}, sbHeaders()), body:JSON.stringify(Object.assign({board:BOARD}, r))});
+  if (!res.ok) throw new Error("HTTP " + res.status);
+}
+function lastReading(metricId, day){
+  let hit = null;
+  readings.forEach(r => { if (r.metric === metricId && r.day === day && (!hit || r.created_at >= hit.created_at)) hit = r; });
+  return hit;
+}
+
+/* ---- 模式文字 ---- */
+const MODES = {
+  local:{bar:"💻 本機檔案：只在這台電腦。別人、你的手機都打不開。", qr:"這是你電腦裡的檔案位置，手機掃了打不開。要放上網才行。", save:"數字只會存在這台電腦的瀏覽器（還沒接雲端）。"},
+  web:{bar:"🌐 已放上網：大家都打得開；但回報的數字只存在「那一支手機」，別人看不到。", qr:"大家都打得開；但現在回報的數字只存在對方的手機，你的看板看不到。", save:"數字只會存在這支手機（還沒接雲端）。"},
+  cloud:{bar:"🔄 已接雲端資料庫：大家的回報都存進同一個資料庫，10 秒內同步。", qr:"回報會存進雲端資料庫，你的看板 10 秒內更新。", save:"數字會存進雲端資料庫，大家都看得到。"}
+};
+
+/* ---- 畫面 ---- */
+function spark(m, vals){
+  const W=300,H=84,p=6, all = vals.concat([m.target,m.red]);
+  let lo=Math.min(...all), hi=Math.max(...all); if (hi===lo){hi+=1;lo-=1;}
+  const y = v => p + (hi-v)/(hi-lo)*(H-2*p), x = i => p + i*(W-2*p)/(vals.length-1);
+  const pts = vals.map((v,i)=>x(i).toFixed(1)+","+y(v).toFixed(1)).join(" ");
+  return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+
+    '<line x1="0" x2="'+W+'" y1="'+y(m.target)+'" y2="'+y(m.target)+'" stroke="#1f9d55" stroke-width="1.5" stroke-dasharray="5 3"/>'+
+    '<line x1="0" x2="'+W+'" y1="'+y(m.red)+'" y2="'+y(m.red)+'" stroke="#d93636" stroke-width="1.5" stroke-dasharray="2 3"/>'+
+    '<polyline fill="none" stroke="#12307a" stroke-width="2.5" points="'+pts+'"/>'+
+    '<circle cx="'+x(vals.length-1)+'" cy="'+y(vals[vals.length-1])+'" r="4" fill="#12307a"/></svg>'+
+    '<div class="leg">近 14 天　<span style="color:#1f9d55">- - 目標</span>　<span style="color:#d93636">··· 紅燈線</span></div>';
+}
+function dayValue(mi, off){
+  const d = dayOffset(off), r = lastReading(METRICS[mi].id, dstr(d));
+  return r ? {v:Number(r.value), r:r, real:true} : {v:sample(mi,d), r:null, real:false};
+}
+function renderBoard(){
+  let reds = 0, html = "";
+  METRICS.forEach((m, mi) => {
+    const days = []; for (let o=-13;o<=0;o++) days.push(dayValue(mi,o));
+    const t = days[13], y = days[12], lt = light(m, t.v);
+    if (lt === "red") reds++;
+    const diff = t.v - y.v, pct = y.v ? diff/Math.abs(y.v)*100 : 0;
+    const who = t.real ? esc(t.r.reporter||"未填") + " " + new Date(t.r.created_at).toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit",hour12:false}) + " 回報" : "今天還沒有人回報（顯示範例數字）";
+    html += '<div class="card '+lt+'"><div class="row"><div class="name">'+esc(m.name)+'</div><div><span class="light"></span><span class="lbl">'+LBL[lt]+'</span></div></div>'+
+      '<div class="big">'+fmt(t.v)+'<small>'+esc(m.unit)+'</small></div>'+
+      '<div class="meta">'+who+'<br>月目標 '+fmt(m.target)+'　紅燈線 '+fmt(m.red)+(m.higherBetter?"（低於算紅燈）":"（高於算紅燈）")+
+      '<br>比昨天 '+(diff>=0?"▲ +":"▼ ")+fmt(diff)+'（'+(pct>=0?"+":"")+pct.toFixed(1)+'%）</div>'+
+      spark(m, days.map(d=>d.v))+'</div>';
+  });
+  $("summary").textContent = reds ? "今天有 "+reds+" 個紅燈" : "今天有 0 個紅燈";
+  $("summary").style.color = reds ? "var(--r)" : "var(--g)";
+  $("cards").innerHTML = (loadError ? '<div class="err" style="font-weight:700;margin-bottom:10px">'+esc(loadError)+'</div>' : "") + html;
+}
+function renderChrome(){
+  $("title").textContent = COMPANY + " 經營看板";
+  const now = new Date();
+  $("sub").textContent = "更新 " + pad(now.getHours())+":"+pad(now.getMinutes())+":"+pad(now.getSeconds()) + "　第 " + APP_VERSION + " 版";
+  $("modebar").textContent = MODES[MODE].bar;
+  $("saveNote").textContent = MODES[MODE].save;
+}
+function setView(v){
+  view = v;
+  $("viewBoard").style.display = v==="board" ? "" : "none";
+  $("viewInput").style.display = v==="input" ? "" : "none";
+  $("tabBoard").className = v==="board" ? "on" : "";
+  $("tabInput").className = v==="input" ? "on" : "";
+  try { const u = new URL(location.href); v==="input" ? u.searchParams.set("view","input") : u.searchParams.delete("view"); history.replaceState(null,"",u); } catch(e){}
+}
+async function refresh(){ await loadReadings(); renderChrome(); renderBoard(); }
+
+/* ---- 回報 ---- */
+function fillSelect(){
+  $("selM").innerHTML = METRICS.map(m => '<option value="'+m.id+'">'+esc(m.name)+'（'+esc(m.unit)+'）</option>').join("");
+}
+$("sendBtn").onclick = async () => {
+  const msg = $("msg"), val = parseFloat($("inVal").value), name = $("inName").value.trim();
+  msg.className = "";
+  if (!isFinite(val)){ msg.className="err"; msg.textContent="請輸入數字"; return; }
+  if (!name){ msg.className="err"; msg.textContent="請填名字"; return; }
+  $("sendBtn").disabled = true;
+  try {
+    await saveReading({metric:$("selM").value, value:val, reporter:name, day:dstr(new Date())});
+    msg.className="ok";
+    msg.textContent = MODE==="cloud" ? "已送出，存進雲端資料庫" : "已存在這支手機（還沒接雲端）";
+    $("inVal").value = "";
+    await refresh();
+  } catch(e){ msg.className="err"; msg.textContent = "送出失敗：" + e.message; }
+  $("sendBtn").disabled = false;
+};
+$("tabBoard").onclick = () => setView("board");
+$("tabInput").onclick = () => setView("input");
+
+/* ---- QR ---- */
+let qrWhich = "board";
+function baseUrl(){ return location.origin==="null" || isLocalFile ? location.href.split("#")[0].split("?")[0] : location.origin + location.pathname; }
+function drawQr(){
+  const url = qrWhich==="board" ? baseUrl() : baseUrl() + "?view=input";
+  $("qTabBoard").className = qrWhich==="board" ? "on" : "";
+  $("qTabInput").className = qrWhich==="input" ? "on" : "";
+  const okProto = proto==="http:"||proto==="https:"||proto==="file:";
+  if (!okProto){
+    $("qrImg").innerHTML = ""; $("qrUrl").textContent = "";
+    $("qrHint").textContent = "請用電腦的瀏覽器打開 index.html 再按 QR"; return;
+  }
+  try {
+    const q = qrcode(0,"M"); q.addData(url); q.make();
+    $("qrImg").innerHTML = q.createSvgTag({cellSize:4, margin:0, scalable:true});
+  } catch(e){ $("qrImg").textContent = "（QR 產生失敗）"; }
+  $("qrUrl").textContent = decodeURI(url);
+  $("qrHint").textContent = MODES[MODE].qr;
+}
+$("qrBtn").onclick = () => { $("qrBox").classList.add("show"); drawQr(); };
+$("closeQr").onclick = () => $("qrBox").classList.remove("show");
+$("qTabBoard").onclick = () => { qrWhich="board"; drawQr(); };
+$("qTabInput").onclick = () => { qrWhich="input"; drawQr(); };
+
+/* ---- 主畫面圖示 ---- */
+function touchIcon(){
+  try {
+    const c = document.createElement("canvas"); c.width = c.height = 180;
+    const g = c.getContext("2d"); g.fillStyle="#12307a"; g.fillRect(0,0,180,180);
+    g.fillStyle="#fff"; g.font="bold 110px sans-serif"; g.textAlign="center"; g.textBaseline="middle";
+    g.fillText(COMPANY.charAt(0), 90, 98);
+    const l = document.createElement("link"); l.rel="apple-touch-icon"; l.href=c.toDataURL("image/png"); document.head.appendChild(l);
+  } catch(e){}
+}
+
+/* ---- 自動換新版 ---- */
+function watchVersion(){
+  let shown = false;
+  setInterval(async () => {
+    if (shown) return;
+    let newV = APP_VERSION, changed = false;
+    try {
+      const t = await (await fetch(location.pathname + "?vcheck=" + Date.now(), {cache:"no-store"})).text();
+      const m = t.match(/const APP_VERSION = "([^"]*)"/);
+      if (m && m[1] !== APP_VERSION){ changed = true; newV = m[1]; }
+    } catch(e){}
+    try {
+      const r = await fetch("config.json?t=" + Date.now(), {cache:"no-store"});
+      const t = r.ok ? await r.text() : "";
+      if (t !== cfgText0){ changed = true; if (newV === APP_VERSION) newV = Date.now().toString(36); }
+    } catch(e){ if (cfgText0 !== ""){ changed = true; newV = Date.now().toString(36); } }
+    if (changed){
+      shown = true; $("upd").style.display = "block";
+      setTimeout(() => {
+        const u = new URL(location.href); u.searchParams.set("v", newV); location.href = u.toString();
+      }, 3000);
+    }
+  }, 30000);
+}
+
+/* ---- 啟動 ---- */
+async function init(){
+  touchIcon(); fillSelect(); setView(view); renderChrome();
+  if (!isLocalFile){
+    MODE = "web";
+    try {
+      const r = await fetch("config.json?t=" + Date.now(), {cache:"no-store"});
+      if (r.ok){ const t = await r.text(); const c = JSON.parse(t); if (c.supabaseUrl && c.supabaseKey){ CFG = c; cfgText0 = t; MODE = "cloud"; } }
+    } catch(e){}
+    watchVersion();
+  }
+  await refresh();
+  setInterval(refresh, 10000);
+}
+init();
+})();
+</script>
+</body>
+</html>
